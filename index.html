@@ -29,10 +29,10 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:32px;color
 <body>
 <main class="shell">
 <header><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>Місія «Баланс»</span></div><div class="tag">Командний проєкт · Біологія · 11 клас</div></header>
-<section class="hero"><div><div class="eyebrow">Три питання · один корисний крок</div><h1>Який у тебе<br>ритм здоров’я?</h1><p class="intro">Відповідай про звичні ситуації — наприкінці побачиш профіль звичок і пораду, з чого почати.</p></div></section>
-<div class="notice"><strong>Про відповіді.</strong> Профіль описує лише звички з цього короткого опитування, а не стан здоров’я й не діагноз. Фамілію можна не вказувати. Якщо погодишся на збереження, відповіді потраплять у таблицю власника проєкту; на сайті показуються лише загальні підрахунки.</div>
+<section class="hero"><div><div class="eyebrow">Три питання · один корисний крок</div><h1>Який у тебе<br>ритм здоров’я?</h1><p class="intro">Відповідай про звичні ситуації — наприкінці побачиш профіль своїх звичок.</p></div></section>
+<div class="notice"><strong>Про відповіді.</strong> Профіль описує лише звички з цього короткого опитування, а не стан здоров’я й не діагноз. Прізвище можна не вказувати. Якщо погодишся на збереження, відповіді потраплять у приватну таблицю власника проєкту; на сайті не показуються прізвище чи індивідуальні відповіді.</div>
 <form id="survey" novalidate>
-<div class="identity"><label for="surname">Фамілія <span style="color:var(--muted);font-weight:400">(необов’язково)</span></label><input id="surname" name="surname" type="text" maxlength="60" autocomplete="family-name" placeholder="Можна залишити порожнім"><small>Без фамілії відповідь буде записана анонімно.</small></div>
+<div class="identity"><label for="surname">Прізвище <span style="color:var(--muted);font-weight:400">(необов’язково)</span></label><input id="surname" name="surname" type="text" maxlength="60" autocomplete="family-name" placeholder="Можна залишити порожнім"><small>Без прізвища відповідь буде записана анонімно.</small></div>
 
 <fieldset>
 <legend><span class="q-number">Питання 1</span><br>Як зазвичай готуєшся до важливого завдання?</legend>
@@ -64,7 +64,7 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:32px;color
 </div>
 </fieldset>
 
-<div class="consent"><input id="consent" type="checkbox"><label for="consent"><strong>Я погоджуюся зберегти мою відповідь у приватній таблиці проєкту.</strong> У ній можуть бути моя фамілія (якщо вказана), відповіді й профіль звичок. Власник таблиці використовує їх лише для навчального проєкту. Без позначки результат залишиться тільки на цьому пристрої.</label></div>
+<div class="consent"><input id="consent" type="checkbox"><label for="consent"><strong>Я погоджуюся зберегти мою відповідь у приватній таблиці проєкту.</strong> У ній можуть бути моє прізвище (якщо вказане), відповіді й профіль звичок. Власник таблиці використовує їх лише для навчального проєкту. Без позначки результат залишиться тільки на цьому пристрої.</label></div>
 <div class="actions"><button class="primary" type="submit">Показати мій профіль</button><button class="secondary" id="clear" type="button">Очистити відповіді</button></div>
 <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
 </form>
@@ -85,22 +85,22 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuTDG1PkLRE5D8
 const SITE_ORIGIN = "https://nessted.github.io";
 const profiles = {
   study: {
-    name:"Учёба до изнеможения",
+    name:"Навчання до виснаження",
     observation:"У твоїх відповідях частіше з’являється навчання без достатньої паузи. Такий ритм може залишати менше часу на відновлення.",
     advice:"Перед навчанням обери три головні теми, постав час завершення й роби короткі перерви між блоками."
   },
   screen: {
-    name:"Скролл-режим",
+    name:"Режим нескінченного гортання",
     observation:"Телефон найчастіше перетягує на себе час або увагу. Через це заплановані справи й відпочинок можуть зсуватися.",
     advice:"Постав таймер для стрічки, а перед сном залиш телефон заряджатися подалі від ліжка."
   },
   recovery: {
-    name:"Режим без пауз",
+    name:"Навчання без перерв",
     observation:"У відповідях переважає навчання без руху чи перерв. Втома може залишатися непоміченою, поки справи не закінчаться.",
     advice:"Після довгого блоку встань, трохи розімнись і зроби паузу. Повернися до роботи після короткого перепочинку."
   },
   balance: {
-    name:"Баланс-планировщик",
+    name:"Планувальник балансу",
     observation:"У відповідях є планування й увага до відпочинку. Це хороша основа, яку можна підлаштовувати під завантажені дні.",
     advice:"Залишай собі гнучкий план і вибирай одну посильну дію, якщо день став насиченим."
   },
@@ -111,7 +111,7 @@ const profiles = {
   }
 };
 const profileOrder=["study","screen","recovery","balance","mixed"];
-const profileTitles={study:"Учёба до изнеможения",screen:"Скролл-режим",recovery:"Режим без пауз",balance:"Баланс-планировщик",mixed:"Змішаний режим"};
+const profileTitles={study:"Навчання до виснаження",screen:"Режим нескінченного гортання",recovery:"Навчання без перерв",balance:"Планувальник балансу",mixed:"Змішаний режим"};
 const form=document.querySelector("#survey");
 const statusBox=document.querySelector("#form-status");
 const resultBox=document.querySelector("#result");
@@ -201,6 +201,8 @@ document.querySelector("#clear").addEventListener("click",()=>{
 </script>
 </body>
 </html>
+
+
 
 
 

@@ -4,11 +4,11 @@ const SUMMARY_TAB = "Зведення";
 const SITE_ORIGIN = "https://nessted.github.io";
 
 const PROFILE_NAMES = [
-  "Учёба до изнеможения",
-  "Скролл-режим",
-  "Режим без пауз",
-  "Баланс-планировщик",
-  "Смешанный режим"
+  "Навчання до виснаження",
+  "Режим нескінченного гортання",
+  "Навчання без перерв",
+  "Планувальник балансу",
+  "Змішаний режим"
 ];
 
 const VALID_ANSWERS = {
@@ -54,6 +54,25 @@ function initialize() {
     responses.setColumnWidth(1, 190);
   }
 
+  const legacyProfiles = {
+    "Учёба до изнеможения": "Навчання до виснаження",
+    "Скролл-режим": "Режим нескінченного гортання",
+    "Режим без пауз": "Навчання без перерв",
+    "Баланс-планировщик": "Планувальник балансу",
+    "Смешанный режим": "Змішаний режим"
+  };
+  if (responses.getLastRow() > 1) {
+    const profileRange = responses.getRange(2, 6, responses.getLastRow() - 1, 1);
+    const values = profileRange.getValues();
+    let changed = false;
+    values.forEach(function(row) {
+      if (legacyProfiles[row[0]]) {
+        row[0] = legacyProfiles[row[0]];
+        changed = true;
+      }
+    });
+    if (changed) profileRange.setValues(values);
+  }
   let summary = spreadsheet.getSheetByName(SUMMARY_TAB);
   if (!summary) summary = spreadsheet.insertSheet(SUMMARY_TAB);
   summary.clear();
@@ -217,5 +236,6 @@ function reply_(token, result) {
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
+
 
 
