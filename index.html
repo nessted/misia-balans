@@ -72,10 +72,7 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:32px;color
 <section id="result" class="result" aria-live="polite" aria-atomic="true">
 <div class="result-head"><div><div class="result-label">Твій навчальний профіль</div><h2 id="profile-title"></h2></div><span class="profile-chip">Це не діагноз</span></div>
 <p id="profile-observation"></p>
-<div class="result-grid">
-<div class="advice"><b>Спробуй один крок</b><p id="profile-advice"></p></div>
-<div class="chart-box"><h3>Яких профілів більше?</h3><p class="chart-note">Загальні відповіді класу · без фамілій</p><div id="bars" class="bars"></div><p id="data-status" class="data-status">Підключення таблиці очікується.</p></div>
-</div>
+
 </section>
 
 <div class="class-prompt"><span class="spark" aria-hidden="true">✦</span><span>Після опитування обговоріть у класі: яку одну корисну паузу або звичку реально спробувати вже сьогодні?</span></div>
@@ -141,7 +138,7 @@ function showProfile(key){
   const p=profiles[key];
   document.querySelector("#profile-title").textContent=p.name;
   document.querySelector("#profile-observation").textContent=p.observation;
-  document.querySelector("#profile-advice").textContent=p.advice;
+
   resultBox.classList.add("visible");
   resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -151,37 +148,6 @@ function chosenAnswers(){
     return node?node.value:"";
   });
   return a;
-}
-function renderBars(counts){
-  const host=document.querySelector("#bars");
-  host.replaceChildren();
-  const total=counts.reduce((a,b)=>a+b,0);
-  profileOrder.forEach((key,i)=>{
-    const count=Number(counts[i]||0), row=document.createElement("div");
-    row.className="bar-row";
-    const name=document.createElement("span"); name.className="bar-name"; name.textContent=profiles[key].name;
-    const track=document.createElement("span"); track.className="bar-track";
-    const fill=document.createElement("span"); fill.className="bar-fill";
-    fill.style.width=(total?Math.round(count/total*100):0)+"%"; track.append(fill);
-    const number=document.createElement("span"); number.className="bar-count"; number.textContent=String(count);
-    row.append(name,track,number); host.append(row);
-  });
-}
-function loadSummary(){
-  if(!APPS_SCRIPT_URL){document.querySelector("#data-status").textContent="Загальну діаграму буде показано після підключення таблиці.";return;}
-  const cb="balanceSummary"+Date.now();
-  const script=document.createElement("script");
-  window[cb]=data=>{
-    renderBars(data.counts||[]);
-    document.querySelector("#data-status").textContent="Усього відповідей: "+String(data.total||0)+". Фамілії сайт не отримує.";
-    delete window[cb]; script.remove();
-  };
-  script.onerror=()=>{
-    document.querySelector("#data-status").textContent="Не вдалося завантажити зведення. Спробуй оновити сторінку.";
-    delete window[cb]; script.remove();
-  };
-  script.src=APPS_SCRIPT_URL+"?action=summary&callback="+cb+"&t="+Date.now();
-  document.body.append(script);
 }
 function sendToSheet(payload){
   if(!APPS_SCRIPT_URL)return false;
@@ -201,8 +167,8 @@ window.addEventListener("message",event=>{
   const msg=event.data;
   if(!msg||msg.type!=="mission-balance-save"||msg.token!==activeToken)return;
   if(msg.result&&msg.result.ok){
-    statusBox.textContent="Відповідь збережено у приватній таблиці. Дякуємо!";
-    loadSummary();
+    statusBox.textContent="Відповідь записано. Дякуємо за участь!";
+
   }else{
     statusBox.textContent=(msg.result&&msg.result.error)||"Не вдалося записати відповідь. Спробуй ще раз.";
   }
@@ -216,11 +182,11 @@ form.addEventListener("submit",event=>{
   const consent=document.querySelector("#consent").checked;
   if(!consent){
     statusBox.textContent="Профіль показано лише на цьому пристрої; до таблиці відповідь не передавалася.";
-    loadSummary(); return;
+    return;
   }
   if(!APPS_SCRIPT_URL){
     statusBox.textContent="Профіль показано, але таблиця ще не підключена — відповідь не збережено.";
-    loadSummary(); return;
+    return;
   }
   const surname=document.querySelector("#surname").value.trim();
   statusBox.textContent="Зберігаю відповідь у таблиці…";
@@ -230,9 +196,11 @@ document.querySelector("#clear").addEventListener("click",()=>{
   form.reset(); statusBox.textContent="Відповіді очищено.";
   resultBox.classList.remove("visible");
 });
-renderBars([0,0,0,0,0]);
-loadSummary();
+
+
 </script>
 </body>
 </html>
+
+
 
