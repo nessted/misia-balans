@@ -62,7 +62,7 @@ function initialize() {
     .setValues(PROFILE_NAMES.map(function(name) { return [name]; }));
   for (let i = 0; i < PROFILE_NAMES.length; i++) {
     summary.getRange(i + 2, 2).setFormula(
-      '=COUNTIF(\'' + RESPONSE_TAB + '\'!F:F,A' + (i + 2) + ')'
+      '=COUNTIF(\'' + RESPONSE_TAB + '\'!F:F;A' + (i + 2) + ')'
     );
   }
   summary.getRange(1, 1, 1, 2)
@@ -212,8 +212,10 @@ function reply_(token, result) {
   });
   const html =
     "<!doctype html><meta charset='utf-8'><script>" +
-    "parent.postMessage(" + message + ", '" + SITE_ORIGIN + "');" +
+    "top.postMessage(" + message + ", '" + SITE_ORIGIN + "');" +
     "</script>";
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
+
+
